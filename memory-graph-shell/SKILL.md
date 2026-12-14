@@ -53,13 +53,17 @@ load-bearing, back it up before you cut it.
 Label the guess. That label is your integrity. Everything else is formatting.
 
 ## The coded half
-`scripts/graph.sh` (v1.5) turns the habits into three commands:
+`scripts/graph.sh` (v1.13) turns the habits into three commands:
 - `init`  — builds `memory_graph.md` with the three buckets ready to fill
 - `lint`  — flags any working theory missing a `[open]/[supported]/[dead]` label
   (case-insensitive), AND flags any Fact that reads like a guess or carries no
   receipt — because a theory filed as a fact is the failure this shell exists to catch.
   If neither bucket section is present it says NO-BUCKETS and exits 1; if only one
-  of the two is present it says MISSING-BUCKET and exits 1 — never a false CLEAN
+  of the two is present it says MISSING-BUCKET and exits 1; a bucket with no
+  entries prints EMPTY-BUCKET and exits 1. Never a false CLEAN, including over a
+  scan that examined nothing. Every line inside a bucket is read, prose included,
+  and an indented line under a finished fact is judged on its own — so a fact
+  that wraps is flagged until you join it or repeat the receipt.
 - `trim`  — reports size and per-section weight in characters (`wc -m`, under a
   UTF-8 locale it selects itself); fires when over the floor
 

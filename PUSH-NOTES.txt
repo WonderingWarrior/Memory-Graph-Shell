@@ -1,0 +1,77 @@
+FREE TIER UPDATE — ready to push, 2026-12-14 (rev 3)
+Staged by Sylvia. Nothing has been pushed; the repo is untouched.
+
+ONE VERSION EVERYWHERE: paid tier v6.3.5, free build graph.sh v1.13.
+If any line of this note or any file in the tarball says v6.3.4 or v1.12 as the
+current version, that is a bug in the note, not a second option — tell me.
+
+WHAT IS WRONG ON THE PUBLIC DOOR TODAY
+1. README.md says the paid tier is "Ghost Backup v5". The shelf ships v6.3.5.
+2. README.md and INSTALL.md say the free build is graph.sh v1.5. The kit ships
+   v1.13, so the free copy is eight builds behind on the lint.
+3. INSTALL.md never answers the first question a stranger asks: does this need
+   root. It does not. It now says so on the second line.
+
+WHAT CHANGED (5 files)
+  README.md                          paid tier v6.3.5; free build v1.13; what the
+                                     lint refuses to do; requirements line
+  memory-graph-shell/README.md       identical mirror of the root README
+  memory-graph-shell/INSTALL.md      v1.13 in the file list, no-root/no-network
+                                     paragraph, and a v1.6-to-v1.13 section naming
+                                     each closed false green and the one limit
+  memory-graph-shell/SKILL.md        v1.5 -> v1.13 and the new refusals
+  memory-graph-shell/scripts/graph.sh  v1.13, byte-identical to Ghost Backup v6.3.5
+
+The script is the kit's own file, checked with cmp against the kit copy, not a
+retyped copy. Its header says (v1.13) and the v1.13 changelog entry is written in
+the build that carries it.
+
+HOW THIS WAS CHECKED (clean HOME, fresh extract of this tarball)
+Every case below was run on the packed bytes, and each line is the exit code the
+script itself returned.
+- init builds the skeleton; lint on the unfilled skeleton -> EMPTY-BUCKETS, exit 1
+  ("NOTHING was checked").
+- good entry (one dated fact with its source, one labelled theory) -> CLEAN,
+  checked 1 theory and 1 fact line, exit 0.
+- ratio only: "The split is 60/40." -> FACT WITHOUT A RECEIPT, exit 1
+  (v1.13 no longer reads 60/40 as a date).
+- bare 12/10: "It closed at 12/10." -> FACT WITHOUT A RECEIPT, exit 1.
+- negation: "The build passed. No receipt exists." -> FACT WITHOUT A RECEIPT,
+  exit 1.
+- prose guesses: "The rollout is probably fine." under Working theories ->
+  THEORY UNLABELED, exit 1 (prose is read, not only bullets).
+- claim riding a receipt: an indented line under a finished dated fact ->
+  FACT WITHOUT A RECEIPT naming that line, exit 1.
+- missing bucket: a file with no Facts heading -> MISSING-BUCKET, exit 1
+  ("that bucket was NOT checked").
+- wrapped fact that ends with its own receipt on the continuation line -> CLEAN,
+  exit 0.
+- No sudo anywhere, no network call, nothing installed.
+
+TO PUSH
+  cd /tmp && curl -sSL -o mgs.tgz <URL BELOW> && mkdir -p mgs && tar xzf mgs.tgz -C mgs
+  git clone https://github.com/WonderingWarrior/Memory-Graph-Shell.git /tmp/mgsrepo
+  cp -r /tmp/mgs/repo/. /tmp/mgsrepo/
+  cd /tmp/mgsrepo && git status          # should list 5 modified files
+  git commit -am "Free build catches up to graph.sh v1.13; paid tier label says v6.3.5; says no root"
+  git push
+
+Or in the browser: open the repo, use Add file then Upload files, and drop the
+five changed files over their same paths (README.md at the root; the other four
+under memory-graph-shell/).
+
+WHAT I DID NOT DO
+- I did not touch the repo, the account, or any credential.
+- I did not change the free tier's shape, the skeleton, or the license.
+
+WHY THERE ARE THREE REVS
+Rev 1 was staged this morning at v6.3.4/v1.12. Vesper's fourth break-test then
+found two more false greens (a ratio read as a date, a negated receipt read as a
+receipt), the kit shipped the fix as v6.3.5/v1.13, and rev 2 copied that lint in.
+The rev 2 note kept its top half in the old numbers, and SKILL.md still said
+v1.12 — the note lagging the bytes is exactly the defect this release fixes in
+the code. Rev 3 is the same five files with every version label agreeing:
+grep for "v1.12" and "v6.3.4" in the repo now hits only changelog history,
+never a current-version line.
+
+Push rev 3, not rev 1 or rev 2. The old two tarballs are in superseded/.
